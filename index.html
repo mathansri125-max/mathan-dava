@@ -1,0 +1,203 @@
+<script>
+
+let currentStep = 0;
+
+const formSteps =
+document.querySelectorAll(".form-step");
+
+const steps =
+document.querySelectorAll(".step");
+
+
+function showStep(){
+
+    formSteps.forEach((step,index)=>{
+
+        step.classList.toggle(
+            "active",
+            index === currentStep
+        );
+
+    });
+
+    steps.forEach((step,index)=>{
+
+        step.classList.toggle(
+            "active",
+            index <= currentStep
+        );
+
+    });
+
+}
+
+
+function nextStep(){
+
+    if(currentStep < formSteps.length - 1){
+
+        currentStep++;
+
+        showStep();
+
+    }
+
+}
+
+
+function prevStep(){
+
+    if(currentStep > 0){
+
+        currentStep--;
+
+        showStep();
+
+    }
+
+}
+
+
+/* EVENT DETAILS */
+
+const eventDetails = {
+
+    "Code Fest": {
+        place: "Computer Lab - Block A",
+        date: "15 September 2026",
+        time: "10:00 AM - 1:00 PM"
+    },
+
+    "Tech Expo": {
+        place: "Main Auditorium",
+        date: "16 September 2026",
+        time: "11:00 AM - 2:00 PM"
+    },
+
+    "Culturals": {
+        place: "Open Air Theatre",
+        date: "17 September 2026",
+        time: "4:00 PM - 8:00 PM"
+    },
+
+    "Sports Meet": {
+        place: "Alpha College Ground",
+        date: "18 September 2026",
+        time: "9:00 AM - 4:00 PM"
+    }
+
+};
+
+
+/* REGISTRATION SUBMIT */
+
+document
+.getElementById("registrationForm")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+
+    /* GET STUDENT NAME */
+
+    let name =
+    document.getElementById("name").value;
+
+
+    /* GET SELECTED EVENT */
+
+    let selectedEvent =
+    document.getElementById("eventSelect").value;
+
+
+    /* GET EVENT DETAILS */
+
+    let details =
+    eventDetails[selectedEvent];
+
+
+    /* REGISTRATION COUNT */
+
+    let count =
+    parseInt(
+        localStorage.getItem("registrations") || "0"
+    );
+
+    count++;
+
+
+    localStorage.setItem(
+        "registrations",
+        count
+    );
+
+
+    /* UPDATE DASHBOARD */
+
+    document.getElementById(
+        "totalRegistrations"
+    ).innerText = count;
+
+
+    /* SHOW EVENT DETAILS */
+
+    document.getElementById(
+        "confirmedEvent"
+    ).innerText = selectedEvent;
+
+
+    document.getElementById(
+        "eventPlace"
+    ).innerText = details.place;
+
+
+    document.getElementById(
+        "eventDate"
+    ).innerText = details.date;
+
+
+    document.getElementById(
+        "eventTime"
+    ).innerText = details.time;
+
+
+    document.getElementById(
+        "studentName"
+    ).innerText = name;
+
+
+    /* DISPLAY DETAILS SECTION */
+
+    document.getElementById(
+        "eventDetails"
+    ).style.display = "block";
+
+
+    /* SCROLL TO DETAILS */
+
+    document.getElementById(
+        "eventDetails"
+    ).scrollIntoView({
+        behavior:"smooth"
+    });
+
+
+    /* RESET FORM */
+
+    this.reset();
+
+    currentStep = 0;
+
+    showStep();
+
+});
+
+
+/* LOAD REGISTRATION COUNT */
+
+document.getElementById(
+    "totalRegistrations"
+).innerText =
+localStorage.getItem("registrations") || "0";
+
+</script>
